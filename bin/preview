@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+source "$(dirname "$0")/site-env"
+exec bundle exec jekyll serve --host 127.0.0.1 --port "${1:-4000}" --livereload

@@ -1,0 +1,7 @@
+# Shared setup for bin/preview and bin/deploy.
+cd "$(dirname "$0")/.."
+if [[ -x /opt/homebrew/opt/ruby@3.3/bin/ruby ]]; then
+  export PATH="/opt/homebrew/opt/ruby@3.3/bin:/opt/homebrew/bin:$PATH"
+fi
+export BUNDLE_PATH="$PWD/vendor/bundle"
+bundle check || bundle install

@@ -154,7 +154,9 @@
     <!-- Journal/Book title and date -->
     {% assign proceedings = 'inproceedings,incollection' | split: ',' %}
     {% assign thesis = 'thesis,mastersthesis,phdthesis' | split: ',' %}
-    {% if entry.type == 'article' %}
+    {% if entry.abbr %}
+      {% assign entrytype = entry.abbr %}
+    {% elsif entry.type == 'article' %}
       {% capture entrytype %}<em>{{ entry.journal }}</em>{% endcapture %}
     {% elsif proceedings contains entry.type %}
       {% capture entrytype %}<em>In {{ entry.booktitle }}</em>{% endcapture %}
@@ -180,12 +182,17 @@
       {% include hook/bib.liquid %}
     {% endif %}
     {% assign entrytype_text = entrytype | strip_html | strip %}
-    {% capture periodical %}{{ entrytype }}{% if entrytype_text != "" and entryyear != "" %}, {% endif %}{{ entrymonth }}{{ entryyear }}{% endcapture %}
+    {% assign venue_name = site.data.venues[entry.abbr].name %}
     <div class="periodical">
-      {{ periodical | strip }}
-    </div>
-    <div class="periodical">
-      {{ entry.note | strip }}
+      <span>
+        {{- entrytype -}}
+        {%- if entrytype_text != blank and entryyear != blank and entry.abbr == blank %},{% endif -%}
+        {{- entrymonth }}{{ entryyear -}}
+        {% if entry.note != blank %} ({{ entry.note | strip }}){% endif %}
+      </span>
+      {% if venue_name %}
+        <span class="venue-name">{{ venue_name }}</span>
+      {% endif %}
     </div>
 
     <!-- Links/Buttons -->

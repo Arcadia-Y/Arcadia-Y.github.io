@@ -8,10 +8,10 @@ description: CV - redirects to PDF
 ---
 
 <script>
-window.location.replace("{{ '/assets/pdf/CV.pdf' | relative_url }}");
+window.location.replace("{{ '/assets/pdf/CV_en.pdf' | relative_url }}");
 </script>
 
 <noscript>
   <p>Redirecting to CV...</p>
-  <p><a href="{{ '/assets/pdf/CV.pdf' | relative_url }}">Click here if you are not redirected automatically</a></p>
+  <p><a href="{{ '/assets/pdf/CV_en.pdf' | relative_url }}">Click here if you are not redirected automatically</a></p>
 </noscript>

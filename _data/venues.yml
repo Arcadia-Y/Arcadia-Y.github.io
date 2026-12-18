@@ -1,3 +1,12 @@
+"OOPSLA":
+  name: Object-Oriented Programming, Systems, Languages, and Applications
+
+"ICFP":
+  name: International Conference on Functional Programming
+
+"TASE":
+  name: International Symposium on Theoretical Aspects of Software Engineering
+
 "AJP":
   url: https://aapt.scitation.org/journal/ajp
   color: "#00369f"

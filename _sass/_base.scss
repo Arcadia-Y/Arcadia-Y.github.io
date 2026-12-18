@@ -60,7 +60,7 @@ table.table a {
   color: var(--global-theme-color);
 
   &:hover {
-    color: var(--global-theme-color);
+    color: var(--global-hover-color);
     text-decoration: underline;
   }
 
@@ -261,6 +261,17 @@ ul.task-list input[type="checkbox"] {
   }
 }
 
+::selection {
+  color: var(--berkeley-blue);
+  background: var(--california-gold);
+}
+
+.post-header .post-title,
+.post-header .post-title span,
+.about-page article > h2 {
+  color: var(--global-heading-color);
+}
+
 // Homepage typography tuning
 .about-page article {
   font-size: 1.08rem;
@@ -327,6 +338,7 @@ ul.task-list input[type="checkbox"] {
 
   .navbar-nav .nav-item.active > .nav-link {
     background-color: inherit;
+    box-shadow: inset 0 -3px var(--california-gold);
     font-weight: bolder;
     color: var(--global-theme-color);
 
@@ -517,8 +529,8 @@ footer.fixed-bottom {
     color: var(--global-footer-link-color);
 
     &:hover {
-      color: var(--global-theme-color);
-      text-decoration: none;
+      color: var(--global-footer-text-color);
+      text-decoration: underline;
     }
   }
 }
@@ -802,6 +814,25 @@ footer.sticky-bottom {
         font-weight: bolder;
       }
 
+      .periodical {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        column-gap: 0.65em;
+
+        > span:first-child {
+          color: var(--publication-venue-color);
+          font-weight: 500;
+        }
+
+        .venue-name {
+          color: var(--global-text-color-light);
+          font-size: 0.9em;
+          line-height: 1.45;
+          text-wrap: pretty;
+        }
+      }
+
       .author {
         a {
           border-bottom: 1px dashed var(--global-theme-color);
@@ -813,8 +844,8 @@ footer.sticky-bottom {
         }
 
         strong {
-          color: var(--global-text-color);
-          font-weight: 700;
+          color: inherit;
+          font-weight: 500;
         }
 
         > span.more-authors {
@@ -836,17 +867,19 @@ footer.sticky-bottom {
 
       .links {
         a.btn {
-          color: var(--global-text-color);
-          border: 1px solid var(--global-text-color);
+          color: var(--global-theme-color);
+          border: 1px solid var(--global-theme-color);
           padding-left: 1rem;
           padding-right: 1rem;
           padding-top: 0.25rem;
           padding-bottom: 0.25rem;
           margin-left: 0;
 
-          &:hover {
-            color: var(--global-theme-color);
-            border-color: var(--global-theme-color);
+          &:hover,
+          &:focus-visible {
+            color: var(--berkeley-blue);
+            background-color: var(--california-gold);
+            border-color: var(--california-gold);
           }
         }
         a.award.btn {
@@ -1003,7 +1036,7 @@ progress {
   background-color: transparent;
 
   /* Progress bar value for IE10  */
-  color: var(--global-theme-color);
+  color: var(--california-gold);
 }
 
 progress::-webkit-progress-bar {
@@ -1011,11 +1044,11 @@ progress::-webkit-progress-bar {
 }
 
 progress::-webkit-progress-value {
-  background-color: var(--global-theme-color);
+  background-color: var(--california-gold);
 }
 
 progress::-moz-progress-bar {
-  background-color: var(--global-theme-color);
+  background-color: var(--california-gold);
 }
 
 .progress-container {
@@ -1029,7 +1062,7 @@ progress::-moz-progress-bar {
 }
 
 .progress-bar {
-  background-color: var(--global-theme-color);
+  background-color: var(--california-gold);
   width: 0%;
   display: block;
   height: inherit;

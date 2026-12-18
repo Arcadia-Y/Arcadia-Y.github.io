@@ -160,7 +160,13 @@ If you keep your site on another branch, open `.github/workflows/deploy.yml` **o
 
 ### Manual deployment to GitHub Pages
 
-If you need to manually re-deploy your website to GitHub pages, go to Actions, click "Deploy" in the left sidebar, then "Run workflow."
+Run these commands from the source checkout with Ruby 3.3, Bundler, Node.js, npm, ImageMagick and rsync installed.
+The scripts install missing gems and PurgeCSS under `vendor/`.
+
+- `./bin/preview` builds and serves the site at http://127.0.0.1:4000 with live reload. Use `./bin/preview 4100` for a different port. Restart after changing `_config.yml`.
+- `./bin/deploy` builds the current working tree, including uncommitted site edits, and pushes only the generated site to `origin/gh-pages`. It uses a temporary worktree and leaves the source branch in place.
+
+Configure GitHub Pages to publish from the root of `gh-pages`. If a push fails, review `git log origin/gh-pages..gh-pages` and retry with `git push origin gh-pages:gh-pages` once access is restored. A diverged history requires reconciliation before deploying again.
 
 ### Deploy on [Netlify](https://www.netlify.com/)
 
